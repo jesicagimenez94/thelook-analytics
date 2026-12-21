@@ -1,6 +1,6 @@
 # Fuente de datos: `bigquery-public-data.thelook_ecommerce`
 
-TheLook es un e-commerce de ropa **ficticio**: Google genera los datos por programa y los publica como dataset público de BigQuery. Lo consultamos en modo lectura desde el proyecto `portfolio-thelook-518416`, que solo paga las consultas. No guardamos nada en el dataset público.
+TheLook es un e-commerce de ropa **ficticio**: Google genera los datos por programa y los publica como dataset público de BigQuery. Lo consultamos en modo lectura desde el proyecto `portfolio-thelook-518416`, que está en el sandbox de BigQuery: no tiene facturación y no paga nada. No guardamos nada en el dataset público.
 
 Relevado el 2026-12-21 con `bq ls` y `bq show`.
 

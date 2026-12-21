@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: thelook_ecommerce
+    description: >
+      Dataset público de un e-commerce de ropa ficticio, generado por Google.
+      Solo lectura. Detalle de tablas y relaciones en docs/fuente.md.
+    database: bigquery-public-data
+    schema: thelook_ecommerce
+    tables:
+      - name: orders
+        description: Un registro por pedido, con su estado y fechas del ciclo de vida.
+      - name: order_items
+        description: Un registro por ítem vendido dentro de un pedido, con su precio de venta.
+      - name: users
+        description: Clientes registrados, con datos demográficos y de origen de tráfico.
+      - name: products
+        description: Catálogo de productos, con costo, precio de lista y centro de distribución.

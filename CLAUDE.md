@@ -4,6 +4,7 @@
 - Proyecto GCP: portfolio-thelook-518416, en modo sandbox de BigQuery (sin facturación).
 - Fuente: bigquery-public-data.thelook_ecommerce (región US). Ver docs/fuente.md.
 - dbt con tres targets: dev (dataset thelook_dev, por defecto), ci (thelook_ci) y prod (thelook_prod).
+- dbt está instalado en el entorno virtual del repo: correlo como .venv/Scripts/dbt (por ejemplo, .venv/Scripts/dbt build).
 
 ## Reglas
 - Trabajá siempre en dev. Nunca corras --target prod: producción la despliega GitHub Actions.
