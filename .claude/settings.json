@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": ["Bash(dbt compile *)", "Bash(dbt test *)", "Bash(dbt ls *)", "Bash(bq ls *)", "Bash(bq show *)"],
+    "ask": ["Bash(dbt run *)", "Bash(dbt build *)", "Bash(bq query *)", "Bash(git push *)"],
+    "deny": ["Bash(bq rm *)"]
+  }
+}
