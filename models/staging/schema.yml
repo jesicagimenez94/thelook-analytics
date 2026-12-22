@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: >
+      Pedidos de thelook_ecommerce.orders, un registro por pedido. Sin filtros.
+      No trae montos: la facturación sale de stg_order_items.
+    columns:
+      - name: order_id
+        description: Identificador del pedido. Clave primaria.
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: Usuario que hizo el pedido (stg_users.user_id).
+        data_tests:
+          - not_null
+      - name: order_status
+        description: Estado del pedido (por ejemplo Complete, Cancelled, Returned).
+      - name: num_items
+        description: Cantidad de ítems del pedido.
+      - name: created_at
+        description: Momento en que se creó el pedido (TIMESTAMP).
+      - name: shipped_at
+        description: Momento del envío (TIMESTAMP). Nulo si no se envió.
+      - name: delivered_at
+        description: Momento de la entrega (TIMESTAMP). Nulo si no se entregó.
+      - name: returned_at
+        description: Momento de la devolución (TIMESTAMP). Nulo si no se devolvió.
+
+  - name: stg_order_items
+    description: >
+      Líneas de pedido de thelook_ecommerce.order_items, un registro por unidad
+      vendida. Sin filtros. Es la base de las métricas de ingresos.
+    columns:
+      - name: order_item_id
+        description: Identificador de la línea de pedido. Clave primaria.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Pedido al que pertenece la línea (stg_orders.order_id).
+        data_tests:
+          - not_null
+      - name: user_id
+        description: Usuario que compró (stg_users.user_id). Repite el de stg_orders.
+        data_tests:
+          - not_null
+      - name: product_id
+        description: Producto vendido (stg_products.product_id).
+        data_tests:
+          - not_null
+      - name: inventory_item_id
+        description: Unidad de inventario vendida (inventory_items.id en la fuente).
+      - name: order_item_status
+        description: Estado de la línea. Los ingresos netos excluyen Cancelled y Returned.
+      - name: sale_price
+        description: Precio de venta de la unidad.
+      - name: created_at
+        description: Momento en que se creó la línea (TIMESTAMP).
+      - name: shipped_at
+        description: Momento del envío (TIMESTAMP). Nulo si no se envió.
+      - name: delivered_at
+        description: Momento de la entrega (TIMESTAMP). Nulo si no se entregó.
+      - name: returned_at
+        description: Momento de la devolución (TIMESTAMP). Nulo si no se devolvió.
+
+  - name: stg_users
+    description: >
+      Usuarios de thelook_ecommerce.users, un registro por usuario. Sin filtros.
+      Excluye nombre, apellido, email, dirección, código postal y coordenadas.
+    columns:
+      - name: user_id
+        description: Identificador del usuario. Clave primaria.
+        data_tests:
+          - unique
+          - not_null
+      - name: age
+        description: Edad del usuario.
+      - name: gender
+        description: Género del usuario.
+      - name: country
+        description: País.
+      - name: state
+        description: Estado o provincia.
+      - name: city
+        description: Ciudad.
+      - name: traffic_source
+        description: Canal por el que llegó el usuario.
+      - name: created_at
+        description: Momento del alta del usuario (TIMESTAMP).
+
+  - name: stg_products
+    description: >
+      Catálogo de thelook_ecommerce.products, un registro por producto. Sin filtros.
+    columns:
+      - name: product_id
+        description: Identificador del producto. Clave primaria.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Nombre del producto.
+      - name: brand
+        description: Marca.
+      - name: category
+        description: Categoría del producto.
+      - name: department
+        description: Departamento (por ejemplo Men o Women).
+      - name: cost
+        description: Costo unitario.
+      - name: retail_price
+        description: Precio de lista.
+      - name: distribution_center_id
+        description: Centro de distribución asignado (distribution_centers.id en la fuente).
