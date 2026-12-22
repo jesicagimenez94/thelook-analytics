@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: >
+      Hechos de ventas: un registro por línea de pedido (stg_order_items),
+      con categoría, departamento, marca y costo del producto (stg_products)
+      y país y canal del usuario (stg_users). Incluye las métricas de
+      ingresos netos y margen bruto. Tabla.
+    columns:
+      - name: order_item_id
+        description: Identificador de la línea de pedido. Clave primaria.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Pedido al que pertenece la línea.
+        data_tests:
+          - not_null
+      - name: user_id
+        description: Usuario que compró.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: product_id
+        description: Producto vendido.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+      - name: inventory_item_id
+        description: Unidad de inventario vendida.
+      - name: order_item_status
+        description: Estado de la línea de pedido.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Processing', 'Shipped', 'Complete', 'Cancelled', 'Returned']
+      - name: created_at
+        description: Momento en que se creó la línea (TIMESTAMP).
+      - name: shipped_at
+        description: Momento del envío (TIMESTAMP). Nulo si no se envió.
+      - name: delivered_at
+        description: Momento de la entrega (TIMESTAMP). Nulo si no se entregó.
+      - name: returned_at
+        description: Momento de la devolución (TIMESTAMP). Nulo si no se devolvió.
+      - name: category
+        description: Categoría del producto.
+      - name: department
+        description: Departamento del producto (Men o Women).
+      - name: brand
+        description: Marca del producto.
+      - name: country
+        description: País del usuario.
+      - name: traffic_source
+        description: Canal por el que llegó el usuario.
+      - name: sale_price
+        description: Precio de venta de la unidad, sin importar el estado.
+      - name: cost
+        description: Costo unitario del producto según el catálogo (stg_products).
+      - name: is_net_revenue
+        description: True si order_item_status no es Cancelled ni Returned.
+        data_tests:
+          - not_null
+      - name: net_revenue
+        description: sale_price si is_net_revenue; si no, 0.
+        data_tests:
+          - not_null
+      - name: gross_margin
+        description: net_revenue menos cost si is_net_revenue; si no, 0.
+
+  - name: dim_users
+    description: >
+      Dimensión de usuarios: un registro por usuario (stg_users), con su
+      primera compra, cantidad de pedidos e ingresos netos acumulados,
+      calculados desde fct_order_items. Incluye usuarios sin compras. Tabla.
+    columns:
+      - name: user_id
+        description: Identificador del usuario. Clave primaria.
+        data_tests:
+          - unique
+          - not_null
+      - name: age
+        description: Edad del usuario.
+      - name: gender
+        description: Género del usuario.
+      - name: country
+        description: País.
+      - name: state
+        description: Estado o provincia.
+      - name: city
+        description: Ciudad.
+      - name: traffic_source
+        description: Canal por el que llegó el usuario.
+      - name: created_at
+        description: Momento del alta del usuario (TIMESTAMP).
+      - name: first_order_at
+        description: >
+          Momento de la primera compra no cancelada (la línea no cancelada más
+          antigua). Nulo si el usuario nunca compró.
+      - name: total_orders
+        description: >
+          Cantidad de pedidos distintos con al menos una línea no cancelada.
+          Incluye pedidos devueltos. 0 si nunca compró.
+        data_tests:
+          - not_null
+      - name: lifetime_net_revenue
+        description: Suma de net_revenue de todas sus líneas. 0 si nunca compró.
+        data_tests:
+          - not_null
